@@ -5,8 +5,13 @@ description = "Automated context compilation and summarization for AI agents wit
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "beautifulsoup4>=4.12,<5",
+    "faiss-cpu>=1.10,<2",
+    "httpx>=0.28,<1",
+    "numpy>=2,<3",
     "pydantic>=2.11,<3",
     "pydantic-settings>=2.10,<3",
+    "pypdf>=5,<7",
     "tiktoken>=0.9,<1",
 ]
 
@@ -16,6 +21,7 @@ dev = [
     "mypy>=1.16,<3",
     "pytest>=9,<10",
     "ruff>=0.13,<1",
+    "types-beautifulsoup4>=4.12,<5",
 ]
 
 [build-system]
@@ -51,6 +57,10 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["faiss", "faiss.*"]
+ignore_missing_imports = true
 
 [tool.bandit]
 targets = ["src"]

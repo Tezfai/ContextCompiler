@@ -4,8 +4,10 @@ from context_compiler.domain.errors import (
     BillableProviderDisabledError,
     ContextCompilerError,
     EmbeddingCompatibilityError,
+    IngestionError,
     LocalProviderDisabledError,
     ProvenanceVerificationError,
+    ProviderRequestError,
     UnknownModelPricingError,
 )
 from context_compiler.domain.models import (
@@ -53,6 +55,7 @@ __all__ = [
     "FactRelevance",
     "FallbackPolicy",
     "GateDecision",
+    "IngestionError",
     "LatencyBreakdown",
     "LocalProviderDisabledError",
     "OptimizeMetric",
@@ -60,6 +63,7 @@ __all__ = [
     "ProvenanceItem",
     "ProvenanceManifest",
     "ProvenanceVerificationError",
+    "ProviderRequestError",
     "RetrievedChunk",
     "SourceType",
     "StrictModel",

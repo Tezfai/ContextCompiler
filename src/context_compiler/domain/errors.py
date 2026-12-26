@@ -25,3 +25,11 @@ class ProvenanceVerificationError(ContextCompilerError):
 
 class UnknownModelPricingError(ContextCompilerError):
     """Raised when USD estimation is requested for an unconfigured model."""
+
+
+class IngestionError(ContextCompilerError):
+    """Raised when a source document or conversation log cannot be parsed safely."""
+
+
+class ProviderRequestError(ContextCompilerError):
+    """Raised when an external embedding or LLM provider request fails or returns invalid data."""
