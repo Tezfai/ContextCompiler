@@ -1,0 +1,27 @@
+# Disposable PostgreSQL for scripts/with_postgres.py. No persistent volumes.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: contextcompiler
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+    secrets:
+      - admin_password
+      - app_password
+    ports:
+      - "127.0.0.1::5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "contextcompiler"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+secrets:
+  admin_password:
+    environment: CONTEXTCOMPILER_PG_ADMIN_PASSWORD
+  app_password:
+    environment: CONTEXTCOMPILER_PG_APP_PASSWORD
